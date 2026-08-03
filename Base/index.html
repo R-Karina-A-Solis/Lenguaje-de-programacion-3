@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataFest UNA-Puno · Registro de participantes</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Sora:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar__brand">
+    <div class="brand-mark">DF</div>
+    <div class="brand-text">
+      <strong>DataFest</strong>
+      <span>Universidad Nacional del Altiplano</span>
+    </div>
+  </div>
+  <div class="topbar__faculty">Facultad de Ingeniería Estadística e Informática</div>
+</header>
+
+<main class="layout">
+
+  <!-- ============ FORMULARIO DE REGISTRO ============ -->
+  <section class="panel panel--form" id="panel-form">
+    <div class="panel__eyebrow">01 — Inscripción</div>
+    <h1>Registra un participante</h1>
+    <p class="panel__lead">Completa los datos del estudiante para inscribirlo en la base de datos del evento.</p>
+
+    <form id="form-registro" novalidate>
+      <div class="field">
+        <label for="codigo">Código de estudiante</label>
+        <input type="text" id="codigo" name="codigo" placeholder="2021-12345" required>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="apellidos">Apellidos</label>
+          <input type="text" id="apellidos" name="apellidos" placeholder="Pérez Quispe" required>
+        </div>
+        <div class="field">
+          <label for="nombres">Nombres</label>
+          <input type="text" id="nombres" name="nombres" placeholder="Juan Carlos" required>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="semestre">Semestre</label>
+          <select id="semestre" name="semestre" required>
+            <option value="" disabled selected>Selecciona…</option>
+            <option>I</option><option>II</option><option>III</option><option>IV</option>
+            <option>V</option><option>VI</option><option>VII</option><option>VIII</option>
+            <option>IX</option><option>X</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="grupo">Grupo / equipo</label>
+          <input type="text" id="grupo" name="grupo" placeholder="Los Andinos">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="base_datos">Nombre de la base de datos registrada</label>
+        <input type="text" id="base_datos" name="base_datos" placeholder="clima_puno_2025">
+      </div>
+
+      <div class="field">
+        <label for="motivo">Motivo del certificado</label>
+        <textarea id="motivo" name="motivo" rows="2">Participación destacada en el DataFest, demostrando compromiso, análisis riguroso y trabajo en equipo durante el desarrollo del proyecto.</textarea>
+      </div>
+
+      <button type="submit" class="btn btn--primary" id="btn-registrar">
+        <span>Registrar participante</span>
+      </button>
+      <p class="form-status" id="form-status" role="status"></p>
+    </form>
+  </section>
+
+  <!-- ============ LISTA DE PARTICIPANTES ============ -->
+  <section class="panel panel--list" id="panel-list">
+    <div class="panel__eyebrow">02 — Participantes</div>
+    <div class="panel__headrow">
+      <h2>Inscritos <span class="count-pill" id="count-pill">0</span></h2>
+      <div class="panel__actions">
+        <button class="btn btn--ghost" id="btn-refresh" title="Recargar lista">↻ Actualizar</button>
+        <button class="btn btn--gold" id="btn-pdf-reporte">⬇ Reporte PDF</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="tbl" id="tabla-participantes">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Apellidos y nombres</th>
+            <th>Sem.</th>
+            <th>Grupo</th>
+            <th>Base de datos</th>
+            <th>Certificado</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-participantes">
+          <tr class="empty-row"><td colspan="6">Cargando participantes…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>DataFest · Facultad de Ingeniería Estadística e Informática · Universidad Nacional del Altiplano — Puno</p>
+</footer>
+
+<!-- Toast de notificaciones -->
+<div class="toast" id="toast"></div>
+
+<!-- Librerías: cliente de Supabase y generador de PDF -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Horóscopo Astral</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="container">
+        <h1>✨ Consultar Horóscopo</h1>
+        <p>Ingresa tu fecha de nacimiento:</p>
+        
+        <div class="inputs">
+            <input type="number" id="dia" placeholder="Día" min="1" max="31">
+            <input type="number" id="mes" placeholder="Mes" min="1" max="12">
+        </div>
+        
+        <button onclick="leerHoroscopo()">Ver mi futuro</button>
+        
+        <div id="resultado" class="resultado"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

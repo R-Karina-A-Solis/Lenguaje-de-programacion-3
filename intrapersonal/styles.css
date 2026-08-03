@@ -1,0 +1,115 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.contenedor{
+    width:100%;
+    max-width:950px;
+}
+
+header{
+    text-align:center;
+    color:white;
+    margin-bottom:25px;
+}
+
+header h1{
+    font-size:3rem;
+}
+
+header p{
+    color:#cbd5e1;
+    margin-top:10px;
+}
+
+.card{
+    background:white;
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.info{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+    font-weight:bold;
+    color:#334155;
+}
+
+.barra{
+    width:100%;
+    height:12px;
+    background:#e2e8f0;
+    border-radius:30px;
+    margin-bottom:30px;
+}
+
+#avance{
+    width:0%;
+    height:100%;
+    background:#8b5cf6;
+    border-radius:30px;
+    transition:.4s;
+}
+
+#pregunta{
+    color:#0f172a;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.opciones{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:15px;
+}
+
+.opciones button,
+.resultado button{
+    border:none;
+    background:#8b5cf6;
+    color:white;
+    padding:15px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.opciones button:hover,
+.resultado button:hover{
+    transform:translateY(-3px);
+}
+
+.resultado{
+    background:white;
+    margin-top:20px;
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.puntaje{
+    font-size:2.2rem;
+    color:#8b5cf6;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+.nivel{
+    font-size:1.4rem;
+    margin-bottom:20px;
+}

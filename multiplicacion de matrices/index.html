@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Multiplicación de Matrices</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Multiplicación de Matrices</h1>
+
+    <div class="inputs">
+
+        <div>
+            <h3>Matriz A (n × m)</h3>
+            <input type="number" id="n" placeholder="n filas">
+            <input type="number" id="m" placeholder="m columnas">
+        </div>
+
+        <div>
+            <h3>Matriz B (m × p)</h3>
+            <input type="number" id="p" placeholder="p columnas">
+        </div>
+
+    </div>
+
+    <button onclick="crearMatrices()">Crear Matrices</button>
+
+    <div class="contenedor">
+
+        <div id="matrizA"></div>
+        <div id="matrizB"></div>
+
+    </div>
+
+    <button onclick="multiplicarMatrices()">Multiplicar</button>
+
+    <div id="resultado"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inteligencia Emocional - Empatía</title>
+<link rel="stylesheet" href="styles .css">
+</head>
+<body>
+
+<div class="contenedor">
+
+    <div class="encabezado">
+        <h1>🤝 Inteligencia Emocional</h1>
+        <h2>Empatía</h2>
+        <p>Evalúa tu capacidad para comprender y conectar con las emociones de los demás.</p>
+    </div>
+
+    <form id="formulario">
+
+        <div class="pregunta">
+            <label>😊 Puedo identificar cuando alguien está triste aunque no lo diga.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>👂 Escucho atentamente cuando otras personas me hablan de sus problemas.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>❤️ Intento comprender los sentimientos de otras personas.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🤗 Me preocupo por el bienestar emocional de quienes me rodean.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🧠 Trato de ponerme en el lugar de los demás antes de juzgar.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>💬 Reconozco cuando alguien necesita apoyo emocional.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🤝 Respeto las emociones y opiniones de otras personas.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🌍 Comprendo que las personas pueden reaccionar de manera diferente a una misma situación.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>💡 Considero los sentimientos de los demás al tomar decisiones.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🌱 Ayudo a otras personas cuando atraviesan momentos difíciles.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <button type="submit">📊 Evaluar Empatía</button>
+
+    </form>
+
+    <div id="resultado"></div>
+
+    <div class="estadisticas">
+        <h2>📈 Estadísticas</h2>
+
+        <div class="cards">
+            <div class="card">
+                <span id="totalEval">0</span>
+                <p>Evaluaciones</p>
+            </div>
+
+            <div class="card">
+                <span id="promedio">0</span>
+                <p>Promedio</p>
+            </div>
+
+            <div class="card">
+                <span id="ultimo">-</span>
+                <p>Último Nivel</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="timeline-box">
+        <h2>🕒 Línea de Tiempo</h2>
+        <div id="timeline"></div>
+    </div>
+
+    <button class="limpiar" onclick="limpiarHistorial()">
+        🗑 Limpiar Historial
+    </button>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

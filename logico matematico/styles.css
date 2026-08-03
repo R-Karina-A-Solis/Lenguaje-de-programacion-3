@@ -1,0 +1,137 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.contenedor{
+    width:100%;
+    max-width:900px;
+}
+
+.cabecera{
+    text-align:center;
+    color:white;
+    margin-bottom:25px;
+}
+
+.cabecera h1{
+    font-size:2.8rem;
+}
+
+.cabecera p{
+    color:#cbd5e1;
+    margin-top:10px;
+}
+
+.card{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.progreso{
+    margin-bottom:25px;
+}
+
+#contador{
+    font-weight:bold;
+    color:#334155;
+}
+
+.barra{
+    width:100%;
+    height:12px;
+    background:#e2e8f0;
+    border-radius:20px;
+    margin-top:10px;
+}
+
+#avance{
+    width:5%;
+    height:100%;
+    background:#2563eb;
+    border-radius:20px;
+    transition:0.4s;
+}
+
+#pregunta{
+    color:#0f172a;
+    margin-bottom:30px;
+    line-height:1.6;
+}
+
+.opciones{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+}
+
+.opciones button{
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.opciones button:hover{
+    transform:translateY(-3px);
+}
+
+.resultado{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    margin-top:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.resultado h2{
+    color:#2563eb;
+    margin-bottom:15px;
+}
+
+.resultado p{
+    margin:10px 0;
+    line-height:1.7;
+    font-size:18px; /* tamaño */
+    color:#050505; /* color */
+}
+
+.puntaje{
+    font-size:2rem;
+    font-weight:bold;
+    color:#0f172a;
+} 
+
+footer{
+    margin-top: 30px;
+    text-align: center;
+    color: rgb(247, 244, 244);
+    font-size: 18px;
+    font-weight: bold;
+}
+.resultado button{
+    background:#a442f5; /* fondo */
+    color:white; /* letra */
+    font-size:15px; /* tamaño */
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+}

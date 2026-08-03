@@ -1,0 +1,110 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+    min-height:100vh;
+    padding:30px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+header{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+}
+
+header h1{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+header p{
+    font-size:1.1rem;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    margin-bottom:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.card h2{
+    color:#1e3c72;
+    margin-bottom:15px;
+}
+
+.question{
+    margin-bottom:15px;
+}
+
+.question p{
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+select{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+textarea{
+    width:100%;
+    height:150px;
+    resize:none;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    margin-bottom:15px;
+    font-size:16px;
+}
+
+button{
+    background:#1e3c72;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#2a5298;
+}
+
+#resultado,
+#analisis{
+    margin-top:20px;
+    padding:15px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.excelente{
+    background:#d4edda;
+    color:#155724;
+}
+
+.media{
+    background:#fff3cd;
+    color:#856404;
+}
+
+.baja{
+    background:#f8d7da;
+    color:#721c24;
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación de Inteligencia Lógico-Matemática</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="contenedor">
+
+    <div class="cabecera">
+        <h1>🧠 Inteligencia Lógico-Matemática</h1>
+        <p>Evaluación basada en Inteligencias Múltiples</p>
+    </div>
+
+    <div class="card">
+
+        <div class="progreso">
+            <span id="contador">Pregunta 1 de 20</span>
+            <div class="barra">
+                <div id="avance"></div>
+            </div>
+        </div>
+
+        <h2 id="pregunta"></h2>
+
+        <div class="opciones">
+            <button onclick="responder(1)">Nunca</button>
+            <button onclick="responder(2)">Rara vez</button>
+            <button onclick="responder(3)">A veces</button>
+            <button onclick="responder(4)">Frecuentemente</button>
+            <button onclick="responder(5)">Siempre</button>
+        </div>
+
+    </div>
+
+    <div id="resultadoFinal"></div>
+
+    
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

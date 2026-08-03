@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧭 Brújula Emocional — Inteligencia Emocional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <button id="menuToggle" class="menu-toggle" aria-label="Abrir menú">☰</button>
+  <div id="overlay" class="overlay"></div>
+
+  <div class="app">
+
+    <nav id="sidebar" class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">🧭</span>
+        <div>
+          <p class="brand-title">Brújula Emocional</p>
+          <p class="brand-sub">Tu mapa de inteligencia emocional</p>
+        </div>
+      </div>
+
+      <ul class="nav-list">
+        <li><a href="#" class="nav-link active" data-section="autoconocimiento"><span>🧠</span> Autoconocimiento</a></li>
+        <li><a href="#" class="nav-link" data-section="autorregulacion"><span>🌊</span> Autorregulación</a></li>
+        <li><a href="#" class="nav-link" data-section="automotivacion"><span>🔥</span> Automotivación</a></li>
+        <li><a href="#" class="nav-link" data-section="empatia"><span>💞</span> Empatía</a></li>
+        <li><a href="#" class="nav-link" data-section="habilidades"><span>🤝</span> Habilidades Sociales</a></li>
+        <li><a href="#" class="nav-link" data-section="resultados"><span>📊</span> Resultados</a></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <p>💾 Guardado local en tu navegador</p>
+      </div>
+    </nav>
+
+    <main class="content">
+
+      <!-- AUTOCONOCIMIENTO -->
+      <section id="autoconocimiento" class="panel active">
+        <header class="panel-header">
+          <h1>🧠 Autoconocimiento</h1>
+          <p>Reconocer lo que sientes es el primer paso para entenderte. Tómate un momento honesto contigo mismo.</p>
+        </header>
+
+        <form class="entry-form" data-section="autoconocimiento" data-icon="🧠" data-label="Autoconocimiento">
+          <label class="prompt">1️⃣ ¿Qué emoción es la más fuerte que sientes en este momento?</label>
+          <textarea rows="2" placeholder="Escribe aquí lo que sientes..." required></textarea>
+
+          <label class="prompt">2️⃣ ¿Qué crees que la desencadenó?</label>
+          <textarea rows="2" placeholder="Escribe la posible causa..." required></textarea>
+
+          <div class="mood-picker">
+            <span class="mood-label">¿Cómo te sientes ahora? 👇</span>
+            <div class="moods">
+              <button type="button" class="mood-btn" data-mood="😄">😄</button>
+              <button type="button" class="mood-btn" data-mood="🙂">🙂</button>
+              <button type="button" class="mood-btn" data-mood="😐">😐</button>
+              <button type="button" class="mood-btn" data-mood="😔">😔</button>
+              <button type="button" class="mood-btn" data-mood="😡">😡</button>
+              <button type="button" class="mood-btn" data-mood="😴">😴</button>
+            </div>
+          </div>
+
+          <fieldset class="freq-picker">
+            <legend>⏱️ ¿Cada cuánto quieres registrar esto?</legend>
+            <label><input type="radio" name="freq-autoconocimiento" value="Hora" checked> ⏰ Hora</label>
+            <label><input type="radio" name="freq-autoconocimiento" value="Día"> 📅 Día</label>
+            <label><input type="radio" name="freq-autoconocimiento" value="Semana"> 🗓️ Semana</label>
+          </fieldset>
+
+          <button type="submit" class="save-btn">💾 Guardar registro</button>
+          <p class="confirm-msg" hidden>✅ ¡Registro guardado con éxito!</p>
+        </form>
+
+        <div class="section-history">
+          <h4>📖 Tus últimos registros</h4>
+          <ul class="mini-list" data-list="autoconocimiento"><li class="empty-hint">Aún no tienes registros aquí 🌱</li></ul>
+        </div>
+      </section>
+
+      <!-- AUTORREGULACIÓN -->
+      <section id="autorregulacion" class="panel">
+        <header class="panel-header">
+          <h1>🌊 Autorregulación</h1>
+          <p>No se trata de reprimir emociones, sino de gestionarlas con calma antes de actuar.</p>
+        </header>
+
+        <form class="entry-form" data-section="autorregulacion" data-icon="🌊" data-label="Autorregulación">
+          <label class="prompt">1️⃣ ¿Cómo reaccionaste ante esa emoción?</label>
+          <textarea rows="2" placeholder="Describe tu reacción..." required></textarea>
+
+          <label class="prompt">2️⃣ ¿Qué podrías hacer diferente la próxima vez?</label>
+          <textarea rows="2" placeholder="Piensa en una alternativa..." required></textarea>
+
+          <div class="mood-picker">
+            <span class="mood-label">¿Cómo te sientes ahora? 👇</span>
+            <div class="moods">
+              <button type="button" class="mood-btn" data-mood="😄">😄</button>
+              <button type="button" class="mood-btn" data-mood="🙂">🙂</button>
+              <button type="button" class="mood-btn" data-mood="😐">😐</button>
+              <button type="button" class="mood-btn" data-mood="😔">😔</button>
+              <button type="button" class="mood-btn" data-mood="😡">😡</button>
+              <button type="button" class="mood-btn" data-mood="😴">😴</button>
+            </div>
+          </div>
+
+          <fieldset class="freq-picker">
+            <legend>⏱️ ¿Cada cuánto quieres registrar esto?</legend>
+            <label><input type="radio" name="freq-autorregulacion" value="Hora" checked> ⏰ Hora</label>
+            <label><input type="radio" name="freq-autorregulacion" value="Día"> 📅 Día</label>
+            <label><input type="radio" name="freq-autorregulacion" value="Semana"> 🗓️ Semana</label>
+          </fieldset>
+
+          <button type="submit" class="save-btn">💾 Guardar registro</button>
+          <p class="confirm-msg" hidden>✅ ¡Registro guardado con éxito!</p>
+        </form>
+
+        <div class="section-history">
+          <h4>📖 Tus últimos registros</h4>
+          <ul class="mini-list" data-list="autorregulacion"><li class="empty-hint">Aún no tienes registros aquí 🌱</li></ul>
+        </div>
+      </section>
+
+      <!-- AUTOMOTIVACIÓN -->
+      <section id="automotivacion" class="panel">
+        <header class="panel-header">
+          <h1>🔥 Automotivación</h1>
+          <p>La energía para seguir adelante nace de metas claras y propósito propio.</p>
+        </header>
+
+        <form class="entry-form" data-section="automotivacion" data-icon="🔥" data-label="Automotivación">
+          <label class="prompt">1️⃣ ¿Qué meta te impulsa esta semana?</label>
+          <textarea rows="2" placeholder="Describe tu meta..." required></textarea>
+
+          <label class="prompt">2️⃣ ¿Qué obstáculo podrías anticipar y cómo lo enfrentarás?</label>
+          <textarea rows="2" placeholder="Piensa en un obstáculo y tu plan..." required></textarea>
+
+          <div class="mood-picker">
+            <span class="mood-label">¿Cómo te sientes ahora? 👇</span>
+            <div class="moods">
+              <button type="button" class="mood-btn" data-mood="😄">😄</button>
+              <button type="button" class="mood-btn" data-mood="🙂">🙂</button>
+              <button type="button" class="mood-btn" data-mood="😐">😐</button>
+              <button type="button" class="mood-btn" data-mood="😔">😔</button>
+              <button type="button" class="mood-btn" data-mood="😡">😡</button>
+              <button type="button" class="mood-btn" data-mood="😴">😴</button>
+            </div>
+          </div>
+
+          <fieldset class="freq-picker">
+            <legend>⏱️ ¿Cada cuánto quieres registrar esto?</legend>
+            <label><input type="radio" name="freq-automotivacion" value="Hora" checked> ⏰ Hora</label>
+            <label><input type="radio" name="freq-automotivacion" value="Día"> 📅 Día</label>
+            <label><input type="radio" name="freq-automotivacion" value="Semana"> 🗓️ Semana</label>
+          </fieldset>
+
+          <button type="submit" class="save-btn">💾 Guardar registro</button>
+          <p class="confirm-msg" hidden>✅ ¡Registro guardado con éxito!</p>
+        </form>
+
+        <div class="section-history">
+          <h4>📖 Tus últimos registros</h4>
+          <ul class="mini-list" data-list="automotivacion"><li class="empty-hint">Aún no tienes registros aquí 🌱</li></ul>
+        </div>
+      </section>
+
+      <!-- EMPATÍA -->
+      <section id="empatia" class="panel">
+        <header class="panel-header">
+          <h1>💞 Empatía</h1>
+          <p>Entender lo que otros sienten fortalece cada vínculo que construyes.</p>
+        </header>
+
+        <form class="entry-form" data-section="empatia" data-icon="💞" data-label="Empatía">
+          <label class="prompt">1️⃣ ¿Cómo crees que se siente hoy alguien cercano a ti?</label>
+          <textarea rows="2" placeholder="Piensa en esa persona..." required></textarea>
+
+          <label class="prompt">2️⃣ ¿Qué hiciste (o podrías hacer) para entenderla mejor?</label>
+          <textarea rows="2" placeholder="Describe una acción concreta..." required></textarea>
+
+          <div class="mood-picker">
+            <span class="mood-label">¿Cómo te sientes ahora? 👇</span>
+            <div class="moods">
+              <button type="button" class="mood-btn" data-mood="😄">😄</button>
+              <button type="button" class="mood-btn" data-mood="🙂">🙂</button>
+              <button type="button" class="mood-btn" data-mood="😐">😐</button>
+              <button type="button" class="mood-btn" data-mood="😔">😔</button>
+              <button type="button" class="mood-btn" data-mood="😡">😡</button>
+              <button type="button" class="mood-btn" data-mood="😴">😴</button>
+            </div>
+          </div>
+
+          <fieldset class="freq-picker">
+            <legend>⏱️ ¿Cada cuánto quieres registrar esto?</legend>
+            <label><input type="radio" name="freq-empatia" value="Hora" checked> ⏰ Hora</label>
+            <label><input type="radio" name="freq-empatia" value="Día"> 📅 Día</label>
+            <label><input type="radio" name="freq-empatia" value="Semana"> 🗓️ Semana</label>
+          </fieldset>
+
+          <button type="submit" class="save-btn">💾 Guardar registro</button>
+          <p class="confirm-msg" hidden>✅ ¡Registro guardado con éxito!</p>
+        </form>
+
+        <div class="section-history">
+          <h4>📖 Tus últimos registros</h4>
+          <ul class="mini-list" data-list="empatia"><li class="empty-hint">Aún no tienes registros aquí 🌱</li></ul>
+        </div>
+      </section>
+
+      <!-- HABILIDADES SOCIALES -->
+      <section id="habilidades" class="panel">
+        <header class="panel-header">
+          <h1>🤝 Habilidades Sociales</h1>
+          <p>Cada interacción es una oportunidad para practicar cómo te relacionas con los demás.</p>
+        </header>
+
+        <form class="entry-form" data-section="habilidades" data-icon="🤝" data-label="Habilidades Sociales">
+          <label class="prompt">1️⃣ ¿Tuviste algún conflicto o una buena interacción hoy?</label>
+          <textarea rows="2" placeholder="Describe la situación..." required></textarea>
+
+          <label class="prompt">2️⃣ ¿Qué aprendiste de esa interacción?</label>
+          <textarea rows="2" placeholder="Escribe tu aprendizaje..." required></textarea>
+
+          <div class="mood-picker">
+            <span class="mood-label">¿Cómo te sientes ahora? 👇</span>
+            <div class="moods">
+              <button type="button" class="mood-btn" data-mood="😄">😄</button>
+              <button type="button" class="mood-btn" data-mood="🙂">🙂</button>
+              <button type="button" class="mood-btn" data-mood="😐">😐</button>
+              <button type="button" class="mood-btn" data-mood="😔">😔</button>
+              <button type="button" class="mood-btn" data-mood="😡">😡</button>
+              <button type="button" class="mood-btn" data-mood="😴">😴</button>
+            </div>
+          </div>
+
+          <fieldset class="freq-picker">
+            <legend>⏱️ ¿Cada cuánto quieres registrar esto?</legend>
+            <label><input type="radio" name="freq-habilidades" value="Hora" checked> ⏰ Hora</label>
+            <label><input type="radio" name="freq-habilidades" value="Día"> 📅 Día</label>
+            <label><input type="radio" name="freq-habilidades" value="Semana"> 🗓️ Semana</label>
+          </fieldset>
+
+          <button type="submit" class="save-btn">💾 Guardar registro</button>
+          <p class="confirm-msg" hidden>✅ ¡Registro guardado con éxito!</p>
+        </form>
+
+        <div class="section-history">
+          <h4>📖 Tus últimos registros</h4>
+          <ul class="mini-list" data-list="habilidades"><li class="empty-hint">Aún no tienes registros aquí 🌱</li></ul>
+        </div>
+      </section>
+
+      <!-- RESULTADOS -->
+      <section id="resultados" class="panel">
+        <header class="panel-header">
+          <h1>📊 Resultados</h1>
+          <p>Aquí se dibuja tu constelación emocional: cada punto crece con tu práctica.</p>
+        </header>
+
+        <div class="constellation-card">
+          <div id="constellation" class="constellation"></div>
+          <ul id="legend" class="legend"></ul>
+        </div>
+
+        <div id="recommendations" class="recommendations"></div>
+
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <h3>🕒 Línea de tiempo de tus registros</h3>
+            <div class="timeline-actions">
+              <select id="filterFreq">
+                <option value="todos">🔎 Todos</option>
+                <option value="Hora">⏰ Por hora</option>
+                <option value="Día">📅 Por día</option>
+                <option value="Semana">🗓️ Por semana</option>
+              </select>
+              <button id="clearBtn" class="clear-btn">🗑️ Limpiar historial</button>
+            </div>
+          </div>
+          <ul id="timelineList" class="timeline-list"></ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

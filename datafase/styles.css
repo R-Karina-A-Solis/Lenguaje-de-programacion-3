@@ -1,0 +1,355 @@
+/* ==========================================================
+   DATAFEST · UNIVERSIDAD NACIONAL DEL ALTIPLANO PUNO
+   Hoja de estilos principal del sistema de inscripción
+   ========================================================== */
+
+/* ---------- 1. TOKENS DE DISEÑO ---------- */
+:root{
+  /* Paleta institucional: azul y blanco */
+  --azul-900:#0b2545;
+  --azul-800:#0f2f57;
+  --azul-700:#13315c;
+  --azul-600:#1a4373;
+  --azul-500:#1d4e89;
+  --azul-300:#5b7fab;
+  --azul-100:#dbe6f2;
+  --dorado:#c9a227;
+  --dorado-claro:#e6c659;
+  --blanco:#ffffff;
+  --gris-50:#f5f7fa;
+  --gris-100:#e9edf2;
+  --gris-200:#dde3ea;
+  --gris-400:#94a3b8;
+  --texto:#1f2937;
+  --texto-suave:#5b6573;
+  --rojo:#c0392b;
+  --rojo-bg:#fdecea;
+  --verde:#1f8a55;
+  --sombra-sm:0 1px 3px rgba(11,37,69,.08);
+  --sombra-md:0 8px 24px rgba(11,37,69,.10);
+  --sombra-lg:0 18px 40px rgba(11,37,69,.16);
+  --radio:14px;
+  --radio-sm:8px;
+  --fuente-display:Georgia,'Times New Roman',serif;
+  --fuente-base:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--fuente-base);
+  color:var(--texto);
+  background:
+    radial-gradient(circle at 100% 0%, var(--azul-100) 0%, transparent 45%),
+    var(--gris-50);
+  min-height:100vh;
+  line-height:1.5;
+}
+
+/* ---------- 2. ENCABEZADO ---------- */
+.app-header{
+  background:linear-gradient(135deg,var(--azul-900) 0%,var(--azul-700) 55%,var(--azul-600) 100%);
+  color:var(--blanco);
+  padding:28px 32px 0;
+  box-shadow:var(--sombra-lg);
+}
+.header-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:20px;
+  max-width:1180px;
+  margin:0 auto;
+  padding-bottom:22px;
+}
+.header-brand{display:flex;align-items:center;gap:16px;}
+.mini-emblem{
+  width:54px;height:54px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, var(--dorado-claro), var(--dorado) 70%);
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 0 0 3px rgba(11,37,69,.25), var(--sombra-md);
+  flex-shrink:0;
+}
+.mini-emblem span{
+  font-family:var(--fuente-display);
+  font-weight:700;
+  font-size:.78rem;
+  letter-spacing:.06em;
+  color:var(--azul-900);
+}
+.eyebrow{margin:0;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;opacity:.85;}
+.faculty{margin:2px 0 0;font-size:.92rem;font-weight:600;}
+.header-event{text-align:right;}
+.header-event h1{
+  font-family:var(--fuente-display);
+  margin:0;
+  font-size:2.1rem;
+  letter-spacing:.04em;
+  font-weight:700;
+}
+.header-event h1 span{color:var(--dorado-claro);}
+.header-sub{margin:2px 0 0;font-size:.85rem;opacity:.8;}
+
+.tabs{
+  max-width:1180px;
+  margin:0 auto;
+  display:flex;
+  gap:6px;
+}
+.tab-btn{
+  appearance:none;border:none;background:transparent;
+  color:rgba(255,255,255,.72);
+  padding:12px 20px;
+  font-size:.95rem;
+  font-weight:600;
+  font-family:inherit;
+  cursor:pointer;
+  border-bottom:3px solid transparent;
+  display:flex;align-items:center;gap:8px;
+  transition:color .15s ease, border-color .15s ease, background .15s ease;
+  border-radius:8px 8px 0 0;
+}
+.tab-icon{font-size:1rem;}
+.tab-btn:hover{color:var(--blanco);background:rgba(255,255,255,.06);}
+.tab-btn.active{color:var(--blanco);border-bottom-color:var(--dorado);background:rgba(255,255,255,.08);}
+
+/* ---------- 3. LAYOUT GENERAL ---------- */
+main{max-width:1180px;margin:0 auto;padding:32px 24px 64px;}
+.tab-panel{display:none;animation:fadeIn .25s ease;}
+.tab-panel.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+.card{
+  background:var(--blanco);
+  border-radius:var(--radio);
+  box-shadow:var(--sombra-md);
+  border:1px solid var(--gris-100);
+}
+
+/* ---------- 4. FORMULARIO DE INSCRIPCIÓN ---------- */
+.panel-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:24px;
+  align-items:start;
+}
+.form-card{padding:30px 32px 28px;}
+.form-card-head h2{
+  font-family:var(--fuente-display);
+  margin:0 0 4px;
+  color:var(--azul-900);
+  font-size:1.5rem;
+}
+.form-card-sub{margin:0 0 22px;color:var(--texto-suave);font-size:.9rem;}
+.req{color:var(--rojo);}
+
+.field{margin-bottom:18px;display:flex;flex-direction:column;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.field label{font-size:.85rem;font-weight:600;margin-bottom:6px;color:var(--azul-900);}
+.field input,.field select,.field textarea{
+  font-family:inherit;
+  font-size:.95rem;
+  padding:11px 13px;
+  border:1.5px solid var(--gris-200);
+  border-radius:var(--radio-sm);
+  background:var(--gris-50);
+  color:var(--texto);
+  transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
+  resize:vertical;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;
+  border-color:var(--azul-500);
+  background:var(--blanco);
+  box-shadow:0 0 0 3px var(--azul-100);
+}
+.field input:disabled{background:var(--gris-100);color:var(--texto-suave);}
+.hint{font-size:.78rem;color:var(--texto-suave);margin-top:5px;}
+.error-msg{font-size:.8rem;color:var(--rojo);margin-top:5px;min-height:1em;font-weight:600;}
+
+.field.invalid input,.field.invalid select,.field.invalid textarea{
+  border-color:var(--rojo);
+  background:var(--rojo-bg);
+}
+
+.form-actions{display:flex;gap:12px;margin-top:8px;}
+.form-feedback{margin-top:14px;font-size:.88rem;font-weight:600;min-height:1.2em;}
+.form-feedback.ok{color:var(--verde);}
+.form-feedback.error{color:var(--rojo);}
+
+/* Botones */
+.btn{
+  font-family:inherit;
+  font-size:.92rem;
+  font-weight:700;
+  padding:12px 22px;
+  border-radius:var(--radio-sm);
+  border:1.5px solid transparent;
+  cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease, background .15s ease, color .15s ease;
+}
+.btn:active{transform:translateY(1px);}
+.btn-primary{background:var(--azul-700);color:var(--blanco);}
+.btn-primary:hover{background:var(--azul-600);box-shadow:var(--sombra-md);}
+.btn-ghost{background:transparent;color:var(--texto-suave);border-color:var(--gris-200);}
+.btn-ghost:hover{background:var(--gris-100);}
+.btn-outline{background:var(--blanco);color:var(--azul-700);border-color:var(--azul-300);}
+.btn-outline:hover{background:var(--azul-100);}
+.btn-sm{padding:6px 10px;font-size:.78rem;border-radius:7px;}
+
+/* Aside de ayuda */
+.help-card{padding:26px 28px;background:linear-gradient(160deg,var(--azul-900),var(--azul-700));color:var(--blanco);}
+.help-card h3{font-family:var(--fuente-display);margin:0 0 10px;font-size:1.15rem;}
+.help-card p{font-size:.88rem;line-height:1.6;color:rgba(255,255,255,.88);}
+.help-list{margin:14px 0;padding-left:20px;font-size:.86rem;color:rgba(255,255,255,.88);}
+.help-list li{margin-bottom:8px;}
+.help-divider{height:1px;background:rgba(255,255,255,.18);margin:16px 0;}
+.help-note{font-size:.78rem !important;color:rgba(255,255,255,.7) !important;}
+.help-note code{background:rgba(255,255,255,.14);padding:2px 5px;border-radius:4px;}
+
+/* ---------- 5. ESTADÍSTICAS ---------- */
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-bottom:24px;
+}
+.stat-card{
+  background:var(--blanco);
+  border-radius:var(--radio);
+  border:1px solid var(--gris-100);
+  box-shadow:var(--sombra-sm);
+  padding:20px 22px;
+  display:flex;
+  flex-direction:column;
+  border-top:4px solid var(--azul-600);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--sombra-md);}
+.stat-value{font-family:var(--fuente-display);font-size:2.1rem;font-weight:700;color:var(--azul-900);}
+.stat-label{font-size:.82rem;color:var(--texto-suave);margin-top:4px;font-weight:600;letter-spacing:.02em;}
+
+/* ---------- 6. BUSCADOR Y TOOLBAR ---------- */
+.table-toolbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px;}
+.search-box{
+  position:relative;flex:1;min-width:240px;
+  display:flex;align-items:center;
+}
+.search-icon{position:absolute;left:14px;color:var(--gris-400);font-size:1rem;}
+.search-box input{
+  width:100%;
+  padding:11px 14px 11px 38px;
+  border:1.5px solid var(--gris-200);
+  border-radius:var(--radio-sm);
+  background:var(--blanco);
+  font-size:.92rem;
+  font-family:inherit;
+}
+.search-box input:focus{outline:none;border-color:var(--azul-500);box-shadow:0 0 0 3px var(--azul-100);}
+
+/* ---------- 7. TABLA DE PARTICIPANTES ---------- */
+.table-wrapper{padding:6px;overflow-x:auto;}
+table{width:100%;border-collapse:collapse;min-width:760px;}
+thead th{
+  text-align:left;
+  font-size:.76rem;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--blanco);
+  background:var(--azul-800);
+  padding:13px 16px;
+  position:sticky;top:0;
+}
+thead th:first-child{border-radius:8px 0 0 0;}
+thead th:last-child{border-radius:0 8px 0 0;}
+tbody td{
+  padding:13px 16px;
+  font-size:.88rem;
+  border-bottom:1px solid var(--gris-100);
+  vertical-align:top;
+}
+tbody tr:hover{background:var(--gris-50);}
+tbody tr:last-child td{border-bottom:none;}
+.celda-problema{max-width:260px;}
+.pill-semestre{
+  display:inline-block;
+  background:var(--azul-100);
+  color:var(--azul-800);
+  font-weight:700;
+  font-size:.78rem;
+  padding:3px 10px;
+  border-radius:20px;
+}
+.acciones-celda{display:flex;gap:6px;flex-wrap:wrap;}
+.empty-state{padding:40px 20px;text-align:center;color:var(--texto-suave);font-size:.92rem;}
+
+/* ---------- 8. TOASTS (mensajes flotantes) ---------- */
+.toast-container{
+  position:fixed;bottom:24px;right:24px;
+  display:flex;flex-direction:column;gap:10px;
+  z-index:999;
+}
+.toast{
+  background:var(--azul-900);
+  color:var(--blanco);
+  padding:13px 18px;
+  border-radius:var(--radio-sm);
+  font-size:.88rem;
+  font-weight:600;
+  box-shadow:var(--sombra-lg);
+  border-left:4px solid var(--dorado);
+  animation:slideIn .2s ease;
+  max-width:320px;
+}
+.toast.error{border-left-color:var(--rojo);}
+.toast.ok{border-left-color:var(--verde);}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+
+/* ---------- 9. PIE DE PÁGINA ---------- */
+.app-footer{
+  text-align:center;
+  padding:22px;
+  font-size:.8rem;
+  color:var(--texto-suave);
+}
+
+/* ---------- 10. ELEMENTOS SOLO PARA IMPRESIÓN ---------- */
+.print-only{display:none;}
+.print-header{text-align:center;margin-bottom:18px;}
+.print-line{margin:2px 0;font-size:.95rem;}
+.print-line.strong{font-weight:700;font-size:1.05rem;letter-spacing:.02em;}
+.print-date{margin-top:8px;font-size:.82rem;color:var(--texto-suave);}
+
+/* ---------- 11. RESPONSIVE ---------- */
+@media (max-width:880px){
+  .panel-grid{grid-template-columns:1fr;}
+  .field-row{grid-template-columns:1fr;}
+  .header-event{text-align:left;}
+  .header-top{flex-direction:column;align-items:flex-start;}
+  .stats-grid{grid-template-columns:1fr;}
+}
+@media (max-width:520px){
+  .app-header{padding:22px 18px 0;}
+  main{padding:24px 14px 48px;}
+  .form-card{padding:22px 18px;}
+}
+
+/* ---------- 12. REGLAS DE IMPRESIÓN ----------
+   Al imprimir la lista de inscritos se ocultan:
+   encabezado de navegación, formulario, botones,
+   buscador y tarjetas de estadísticas. Solo se
+   muestra la tabla con un encabezado institucional. */
+@media print{
+  body{background:var(--blanco);}
+  .no-print{display:none !important;}
+  .print-only{display:block !important;}
+  #panel-registro{display:none !important;}
+  main{padding:0;max-width:100%;}
+  .card{box-shadow:none;border:none;}
+  .table-wrapper{padding:0;}
+  table{min-width:0;}
+  thead th{background:var(--azul-900) !important;color:var(--blanco) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  tbody tr:hover{background:transparent;}
+}

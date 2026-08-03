@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modelo climático · Arequipa 2011–2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sky" aria-hidden="true"></div>
+
+<header class="hero">
+  <p class="eyebrow">Serie mensual · 2011 – 2024 · Arequipa</p>
+  <h1>¿Qué modelo predice mejor<br>la temperatura del próximo año?</h1>
+  <p class="hero-sub">
+    168 registros mensuales entran a una carrera de siete modelos —de la recta más simple
+    a una red neuronal entrenada desde cero en el navegador— para ver cuál generaliza mejor
+    sobre los años que nunca vio.
+  </p>
+  <div class="hero-stats" id="heroStats">
+    <div class="stat"><span class="stat-value" id="statMin">–</span><span class="stat-label">mínima histórica (°C)</span></div>
+    <div class="stat"><span class="stat-value" id="statMax">–</span><span class="stat-label">máxima histórica (°C)</span></div>
+    <div class="stat"><span class="stat-value" id="statMean">–</span><span class="stat-label">promedio general (°C)</span></div>
+    <div class="stat"><span class="stat-value" id="statN">–</span><span class="stat-label">observaciones</span></div>
+  </div>
+</header>
+
+<main>
+
+  <section class="panel" id="trainingPanel">
+    <div class="panel-head">
+      <span class="tag">01</span>
+      <h2>Entrenamiento</h2>
+      <p>Se entrena con 2011–2022 (144 meses) y se evalúa contra 2023–2024 (24 meses), datos que
+      ningún modelo toca durante el ajuste.</p>
+    </div>
+    <button id="trainBtn" class="btn-primary">Entrenar los 7 modelos</button>
+    <div class="progress-row" id="progressRow" hidden>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="progressLabel">preparando…</span>
+    </div>
+  </section>
+
+  <section class="panel" id="resultsPanel" hidden>
+    <div class="panel-head">
+      <span class="tag">02</span>
+      <h2>Tabla comparativa</h2>
+      <p>Ordenada por RMSE de prueba (menor = mejor). El modelo ganador queda marcado.</p>
+    </div>
+    <div class="table-wrap">
+      <table id="resultsTable">
+        <thead>
+          <tr>
+            <th>Modelo</th>
+            <th>RMSE prueba</th>
+            <th>MAE prueba</th>
+            <th>R² prueba</th>
+            <th>RMSE entren.</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+    </div>
+    <div class="winner-card" id="winnerCard"></div>
+  </section>
+
+  <section class="panel" id="chartPanel" hidden>
+    <div class="panel-head">
+      <span class="tag">03</span>
+      <h2>Ajuste sobre la serie histórica</h2>
+      <p>Línea real vs. predicción del modelo elegido. El tramo sombreado es el periodo de prueba.</p>
+    </div>
+    <div class="model-picker" id="modelPicker"></div>
+    <canvas id="fitChart" width="1000" height="380"></canvas>
+    <div class="legend">
+      <span class="legend-item"><i class="dot dot-real"></i>Temperatura real</span>
+      <span class="legend-item"><i class="dot dot-pred"></i>Predicción del modelo</span>
+      <span class="legend-item"><i class="swatch"></i>Zona de prueba (no vista al entrenar)</span>
+    </div>
+  </section>
+
+  <section class="panel" id="forecastPanel" hidden>
+    <div class="panel-head">
+      <span class="tag">04</span>
+      <h2>Pronóstico 2025</h2>
+      <p>Proyección mes a mes del modelo ganador, entrenado ya con la serie completa 2011–2024.</p>
+    </div>
+    <canvas id="forecastChart" width="1000" height="320"></canvas>
+    <div class="table-wrap">
+      <table id="forecastTable">
+        <thead><tr id="forecastHead"></tr></thead>
+        <tbody><tr id="forecastRow"></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Regresión lineal, polinómica, armónica (Fourier), k-NN y una red neuronal MLP —todo implementado en JavaScript puro, sin librerías externas.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

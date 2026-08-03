@@ -1,0 +1,46 @@
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#f5f7fa;
+    margin:20px;
+}
+
+h1{
+    color:#333;
+}
+
+.controles{
+    margin-bottom:15px;
+}
+
+button{
+    padding:10px 15px;
+    margin:5px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#3498db;
+    color:white;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#2980b9;
+}
+
+input{
+    width:60px;
+    padding:6px;
+}
+
+canvas{
+    background:white;
+    border:2px solid #333;
+    border-radius:10px;
+    cursor:crosshair;
+}
+
+.info{
+    margin-top:15px;
+    font-size:18px;
+}

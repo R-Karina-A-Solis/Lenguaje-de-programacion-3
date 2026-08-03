@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DATAFEST 2026 · Sistema de Registro · Universidad Nacional del Altiplano</title>
+
+  <!-- ============================================================
+       FUENTES TIPOGRÁFICAS (Google Fonts)
+       - Playfair Display: títulos institucionales / certificado
+       - Inter: tipografía de interfaz (cuerpo, formularios, tabla)
+  ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ============================================================
+       ICONOS (Lucide - SVG embebidos vía CDN, opcional, ligero)
+  ============================================================ -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- ============================================================
+       LIBRERÍAS EXTERNAS
+       - Supabase JS Client v2
+       - jsPDF (generación de PDF en el navegador)
+       - jspdf-autotable (tablas profesionales dentro del PDF)
+  ============================================================ -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.1/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+
+  <!-- ======================= ENCABEZADO INSTITUCIONAL ======================= -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="header-brand">
+        <!-- Espacio reservado para el logo institucional.
+             Para agregarlo: reemplazar este <div class="logo-placeholder">
+             por <img src="logo-una.png" alt="Logo UNA" class="logo-img"> -->
+        <div class="logo-placeholder" aria-hidden="true">
+          <span>UNA</span>
+        </div>
+        <div class="header-titles">
+          <p class="header-eyebrow">Universidad Nacional del Altiplano</p>
+          <h1 class="header-title">DATAFEST <span>2026</span></h1>
+          <p class="header-subtitle">Facultad de Ingeniería Estadística e Informática</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <div class="header-clock">
+          <span id="relojFecha" class="clock-fecha">--</span>
+          <span id="relojHora" class="clock-hora">--:--:--</span>
+        </div>
+        <span class="header-pill">Puno · Perú</span>
+      </div>
+    </div>
+    <div class="header-divider" aria-hidden="true"></div>
+  </header>
+
+  <!-- ======================= CONTENEDOR PRINCIPAL (DASHBOARD) ======================= -->
+  <main class="dashboard">
+
+    <!-- ---------------- TARJETAS DE ESTADÍSTICAS ---------------- -->
+    <section class="stats-grid" aria-label="Estadísticas generales">
+      <div class="stat-card">
+        <div class="stat-icon stat-icon--navy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path d="M3 21c0-4 4-6 9-6s9 2 9 6"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value" id="statTotal">0</span>
+          <span class="stat-label">Participantes registrados</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon stat-icon--gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value" id="statGrupos">0</span>
+          <span class="stat-label">Grupos participantes</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon stat-icon--navy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5V6a2 2 0 0 1 2-2h11l3 3v12.5"/><path d="M8 7h7M8 11h7M8 15h4"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value" id="statSemestres">0</span>
+          <span class="stat-label">Semestres distintos</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon stat-icon--gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value" id="statUltimo">—</span>
+          <span class="stat-label">Último registro</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------- GRID DE CONTENIDO: FORMULARIO + TABLA ---------------- -->
+    <section class="content-grid">
+
+      <!-- ============ TARJETA: FORMULARIO DE REGISTRO ============ -->
+      <div class="card form-card">
+        <div class="card-header">
+          <h2 class="card-title">Registro de participante</h2>
+          <p class="card-subtitle">Completa todos los campos para inscribir a un nuevo participante.</p>
+        </div>
+
+        <form id="formRegistro" class="form-grid" novalidate>
+          <div class="form-group">
+            <label for="codigoEstudiante">Código de estudiante</label>
+            <input type="text" id="codigoEstudiante" name="codigoEstudiante" placeholder="Ej. 2021123456" maxlength="20" autocomplete="off">
+            <span class="form-error" id="errorCodigo"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="apellidosNombres">Apellidos y nombres</label>
+            <input type="text" id="apellidosNombres" name="apellidosNombres" placeholder="Ej. Quispe Mamani, Juana" maxlength="150" autocomplete="off">
+            <span class="form-error" id="errorNombres"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="semestre">Semestre</label>
+            <select id="semestre" name="semestre">
+              <option value="" disabled selected>Selecciona el semestre</option>
+              <option value="I">I</option>
+              <option value="II">II</option>
+              <option value="III">III</option>
+              <option value="IV">IV</option>
+              <option value="V">V</option>
+              <option value="VI">VI</option>
+              <option value="VII">VII</option>
+              <option value="VIII">VIII</option>
+              <option value="IX">IX</option>
+              <option value="X">X</option>
+            </select>
+            <span class="form-error" id="errorSemestre"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="grupo">Grupo participante</label>
+            <input type="text" id="grupo" name="grupo" placeholder="Ej. Data Wizards" maxlength="100" autocomplete="off">
+            <span class="form-error" id="errorGrupo"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary form-submit" id="btnRegistrar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            Registrar participante
+          </button>
+        </form>
+      </div>
+
+      <!-- ============ TARJETA: TABLA DE PARTICIPANTES ============ -->
+      <div class="card table-card">
+        <div class="card-header table-card-header">
+          <div>
+            <h2 class="card-title">Participantes inscritos</h2>
+            <p class="card-subtitle" id="contadorParticipantes">0 participantes registrados</p>
+          </div>
+          <button type="button" class="btn btn-gold" id="btnReportePDF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            Generar reporte PDF
+          </button>
+        </div>
+
+        <div class="table-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="buscador" placeholder="Buscar por código, nombres o grupo…">
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btnActualizar" title="Actualizar lista">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.6-6.36"/><path d="M21 4v6h-6"/></svg>
+            Actualizar
+          </button>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="tablaParticipantes">
+            <thead>
+              <tr>
+                <th data-sort="num" class="th-center">N°</th>
+                <th data-sort="codigo_estudiante">Código</th>
+                <th data-sort="apellidos_nombres">Apellidos y nombres</th>
+                <th data-sort="semestre" class="th-center">Semestre</th>
+                <th data-sort="grupo">Grupo</th>
+                <th data-sort="fecha_registro">Fecha de registro</th>
+                <th class="th-center th-actions">Certificado</th>
+              </tr>
+            </thead>
+            <tbody id="tablaBody">
+              <!-- Las filas se generan dinámicamente desde script.js -->
+            </tbody>
+          </table>
+
+          <div class="empty-state" id="estadoVacio" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12h6m-6 4h6M5 6h14a1 1 0 0 1 1 1v13l-3-2-3 2-3-2-3 2-3-2-3 2V7a1 1 0 0 1 1-1Z"/></svg>
+            <p>Aún no hay participantes registrados.</p>
+          </div>
+
+          <div class="loading-state" id="estadoCargando">
+            <span class="spinner"></span>
+            <p>Cargando participantes…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Universidad Nacional del Altiplano · Facultad de Ingeniería Estadística e Informática · DATAFEST 2026 · Puno, Perú</p>
+  </footer>
+
+  <!-- ======================= CONTENEDOR DE NOTIFICACIONES (TOASTS) ======================= -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- ======================= OVERLAY DE PROCESO (al generar PDF) ======================= -->
+  <div class="overlay" id="overlayProceso" hidden>
+    <div class="overlay-box">
+      <span class="spinner spinner--lg"></span>
+      <p id="overlayTexto">Generando documento…</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

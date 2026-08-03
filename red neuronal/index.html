@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Neuronal de Regresión Lineal</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🧠 Red Neuronal de Regresión Lineal</h1>
+
+    <div class="panel">
+
+        <canvas id="canvas" width="750" height="500"></canvas>
+
+        <div class="info">
+
+            <h2>Parámetros</h2>
+
+            <p><strong>Peso (w):</strong> <span id="peso">0</span></p>
+
+            <p><strong>Bias (b):</strong> <span id="bias">0</span></p>
+
+            <p><strong>Pendiente:</strong> <span id="pendiente">0</span></p>
+
+            <p><strong>Tendencia:</strong> <span id="tendencia">-</span></p>
+
+            <div class="ecuacion" id="ecuacion">
+                y = 0x + 0
+            </div>
+
+            <p><strong>Media X:</strong> <span id="mediaX">0</span></p>
+
+            <p><strong>Media Y:</strong> <span id="mediaY">0</span></p>
+
+            <p><strong>Varianza X:</strong> <span id="varX">0</span></p>
+
+            <p><strong>Varianza Y:</strong> <span id="varY">0</span></p>
+
+            <hr>
+
+            <input
+                type="number"
+                id="entradaX"
+                placeholder="Ingrese un valor X">
+
+            <button onclick="predecir()">
+                Predecir Y
+            </button>
+
+            <h2 id="resultadoPred"></h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

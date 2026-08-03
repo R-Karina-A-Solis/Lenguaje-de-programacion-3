@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriz L Aleatoria</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <h1>Matriz en Forma de L con Números Aleatorios</h1>
+
+        <div class="inputs">
+            <input type="number" id="filas" placeholder="Filas (N)" min="1">
+            <input type="number" id="columnas" placeholder="Columnas (M)" min="1">
+
+            <button onclick="generarMatrices()">
+                Generar
+            </button>
+        </div>
+
+        <div class="seccion">
+            <h2>Matriz Original</h2>
+            <div id="original"></div>
+        </div>
+
+        <div class="seccion">
+            <h2>Matriz en L</h2>
+            <div id="matrizL"></div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

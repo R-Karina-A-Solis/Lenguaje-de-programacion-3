@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguimiento del Estado Emocional</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="contenedor">
+
+    <div class="header">
+        <h1>🧠 Estado Emocional</h1>
+        <p>Evalúa cómo te has sentido durante los últimos días.</p>
+    </div>
+
+    <form id="formulario">
+
+        <div class="pregunta">
+            <label>😊 Me he sentido feliz durante los últimos días.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">Nunca</option>
+                <option value="2">Rara vez</option>
+                <option value="3">A veces</option>
+                <option value="4">Frecuentemente</option>
+                <option value="5">Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>💪 Tengo energía para realizar mis actividades.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">Nunca</option>
+                <option value="2">Rara vez</option>
+                <option value="3">A veces</option>
+                <option value="4">Frecuentemente</option>
+                <option value="5">Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>😌 Me siento tranquilo(a).</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">Nunca</option>
+                <option value="2">Rara vez</option>
+                <option value="3">A veces</option>
+                <option value="4">Frecuentemente</option>
+                <option value="5">Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🎯 Me siento motivado(a).</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">Nunca</option>
+                <option value="2">Rara vez</option>
+                <option value="3">A veces</option>
+                <option value="4">Frecuentemente</option>
+                <option value="5">Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🌟 Me siento satisfecho(a) conmigo mismo(a).</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">Nunca</option>
+                <option value="2">Rara vez</option>
+                <option value="3">A veces</option>
+                <option value="4">Frecuentemente</option>
+                <option value="5">Siempre</option>
+            </select>
+        </div>
+
+        <button type="submit">
+            📊 Evaluar Estado Emocional
+        </button>
+
+    </form>
+
+    <div id="resultado"></div>
+
+    <div class="estadisticas">
+        <h2>📈 Estadísticas</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <span id="totalEval">0</span>
+                <p>Evaluaciones</p>
+            </div>
+
+            <div class="card">
+                <span id="promedio">0</span>
+                <p>Promedio</p>
+            </div>
+
+            <div class="card">
+                <span id="ultimo">-</span>
+                <p>Último Estado</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="timeline-box">
+        <h2>🕒 Línea de Tiempo Emocional</h2>
+        <div id="timeline"></div>
+    </div>
+
+    <button class="limpiar" onclick="limpiarHistorial()">
+        🗑 Limpiar Historial
+    </button>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

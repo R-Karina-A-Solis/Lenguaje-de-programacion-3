@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Experto - Diagnóstico Pulmonar | Policlínico</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Pantalla de Login (RF1, RF19) -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-icon">🫁</div>
+                <h1>Sistema Experto Pulmonar</h1>
+                <p>Policlínico - Diagnóstico de Enfermedades Pulmonares</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Usuario</label>
+                    <input type="text" id="username" placeholder="Ingrese su usuario" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" placeholder="Ingrese su contraseña" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Iniciar Sesión</button>
+                <p id="login-error" class="error-msg hidden"></p>
+            </form>
+            <div class="login-hint">
+                <p><strong>Demo:</strong> admin / admin123 &nbsp;|&nbsp; superadmin / super123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aplicación Principal -->
+    <div id="app" class="app hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-icon">🫁</span>
+                <div>
+                    <h2>PulmoExpert</h2>
+                    <small>Policlínico</small>
+                </div>
+            </div>
+            <nav class="sidebar-nav" id="sidebar-nav">
+                <a href="#" data-section="dashboard" class="nav-item active">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a>
+                <a href="#" data-section="pacientes" class="nav-item">
+                    <span class="nav-icon">👥</span> Pacientes
+                </a>
+                <a href="#" data-section="medicos" class="nav-item">
+                    <span class="nav-icon">👨‍⚕️</span> Médicos
+                </a>
+                <a href="#" data-section="enfermedades" class="nav-item">
+                    <span class="nav-icon">🦠</span> Enfermedades
+                </a>
+                <a href="#" data-section="sintomas" class="nav-item">
+                    <span class="nav-icon">🤒</span> Síntomas
+                </a>
+                <a href="#" data-section="diagnostico" class="nav-item">
+                    <span class="nav-icon">🔬</span> Diagnóstico
+                </a>
+                <a href="#" data-section="tratamientos" class="nav-item">
+                    <span class="nav-icon">💊</span> Tratamientos
+                </a>
+                <a href="#" data-section="medicinas" class="nav-item">
+                    <span class="nav-icon">💉</span> Medicinas
+                </a>
+                <a href="#" data-section="historia" class="nav-item">
+                    <span class="nav-icon">📋</span> Historia Clínica
+                </a>
+                <a href="#" data-section="perfil" class="nav-item">
+                    <span class="nav-icon">👤</span> Mi Perfil
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <span id="user-role-badge" class="badge"></span>
+                    <span id="user-display-name"></span>
+                </div>
+                <button id="btn-logout" class="btn btn-outline btn-sm">Cerrar Sesión</button>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="section-title">Dashboard</h1>
+                <span id="current-date" class="current-date"></span>
+            </header>
+
+            <!-- Dashboard (RF2, HU2) -->
+            <section id="section-dashboard" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card stat-blue">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <h3 id="stat-pacientes">0</h3>
+                            <p>Pacientes</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-teal">
+                        <div class="stat-icon">👨‍⚕️</div>
+                        <div class="stat-info">
+                            <h3 id="stat-medicos">0</h3>
+                            <p>Médicos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-green">
+                        <div class="stat-icon">🔬</div>
+                        <div class="stat-info">
+                            <h3 id="stat-diagnosticos">0</h3>
+                            <p>Diagnósticos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-purple">
+                        <div class="stat-icon">🦠</div>
+                        <div class="stat-info">
+                            <h3 id="stat-enfermedades">0</h3>
+                            <p>Enfermedades</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Últimos Diagnósticos</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="recent-diagnostics" class="table-container"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pacientes (RF3, RF4, HU3, HU4) -->
+            <section id="section-pacientes" class="section">
+                <div class="section-actions">
+                    <button class="btn btn-primary" id="btn-nuevo-paciente">+ Nuevo Paciente</button>
+                </div>
+                <div id="form-paciente" class="card form-card hidden">
+                    <div class="card-header"><h3 id="form-paciente-title">Registrar Paciente</h3></div>
+                    <div class="card-body">
+                        <form id="paciente-form">
+                            <input type="hidden" id="paciente-id">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>DNI *</label>
+                                    <input type="text" id="pac-dni" required maxlength="8">
+                                </div>
+                                <div class="form-group">
+                                    <label>Nombres *</label>
+                                    <input type="text" id="pac-nombres" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Apellidos *</label>
+                                    <input type="text" id="pac-apellidos" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Teléfono</label>
+                                    <input type="tel" id="pac-telefono">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="pac-email">
+                                </div>
+                                <div class="form-group">
+                                    <label>Fecha de Nacimiento *</label>
+                                    <input type="date" id="pac-fecha-nac" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Altura (cm) *</label>
+                                    <input type="number" id="pac-altura" min="50" max="250" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Peso (kg) *</label>
+                                    <input type="number" id="pac-peso" min="1" max="300" step="0.1" required>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Guardar</button>
+                                <button type="button" class="btn btn-secondary" id="btn-cancelar-paciente">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Lista de Pacientes</h3></div>
+                    <div class="card-body">
+                        <div class="search-bar">
+                            <input type="text" id="search-paciente" placeholder="Buscar por DNI o nombre...">
+                        </div>
+                        <div id="tabla-pacientes" class="table-container"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Médicos (RF5, RF6, HU5, HU6) -->
+            <section id="section-medicos" class="section">
+                <div class="section-actions">
+                    <button class="btn btn-primary" id="btn-nuevo-medico">+ Nuevo Médico</button>
+                </div>
+                <div id="form-medico" class="card form-card hidden">
+                    <div class="card-header"><h3 id="form-medico-title">Registrar Médico</h3></div>
+                    <div class="card-body">
+                        <form id="medico-form">
+                            <input type="hidden" id="medico-id">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>DNI *</label>
+                                    <input type="text" id="med-dni" required maxlength="8">
+                                </div>
+                                <div class="form-group">
+                                    <label>Nombres *</label>
+                                    <input type="text" id="med-nombres" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Apellidos *</label>
+                                    <input type="text" id="med-apellidos" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Teléfono</label>
+                                    <input type="tel" id="med-telefono">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="med-email">
+                                </div>
+                                <div class="form-group">
+                                    <label>Fecha de Nacimiento</label>
+                                    <input type="date" id="med-fecha-nac">
+                                </div>
+                                <div class="form-group">
+                                    <label>Especialidad *</label>
+                                    <input type="text" id="med-especialidad" required placeholder="Ej: Neumología">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Guardar</button>
+                                <button type="button" class="btn btn-secondary" id="btn-cancelar-medico">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Lista de Médicos</h3></div>
+                    <div class="card-body">
+                        <div id="tabla-medicos" class="table-container"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Enfermedades (RF7, RF9, RF10, HU7, HU9, HU10) -->
+            <section id="section-enfermedades" class="section">
+                <div class="section-actions">
+                    <button class="btn btn-primary" id="btn-nuevo-tipo">+ Tipo de Enfermedad</button>
+                    <button class="btn btn-primary" id="btn-nueva-enfermedad">+ Nueva Enfermedad</button>
+                </div>
+                <div id="form-tipo-enfermedad" class="card form-card hidden">
+                    <div class="card-header"><h3>Registrar Tipo de Enfermedad</h3></div>
+                    <div class="card-body">
+                        <form id="tipo-enfermedad-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Nombre *</label>
+                                    <input type="text" id="tipo-nombre" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Descripción</label>
+                                    <textarea id="tipo-descripcion" rows="2"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Guardar</button>
+                                <button type="button" class="btn btn-secondary" id="btn-cancelar-tipo">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div id="form-enfermedad" class="card form-card hidden">
+                    <div class="card-header"><h3 id="form-enfermedad-title">Registrar Enfermedad con Síntomas</h3></div>
+                    <div class="card-body">
+                        <form id="enfermedad-form">
+                            <input type="hidden" id="enfermedad-id">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Nombre *</label>
+                                    <input type="text" id="enf-nombre" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Tipo de Enfermedad</label>
+                                    <select id="enf-tipo"></select>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Descripción</label>
+                                    <textarea id="enf-descripcion" rows="2"></textarea>
+                                </div>
+                            </div>
+                            <h4 class="subsection-title">Asignar Síntomas y Puntajes (RF9, RF10)</h4>
+                            <div id="sintomas-asignacion" class="sintomas-asignacion"></div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Guardar Enfermedad</button>
+                                <button type="button" class="btn btn-secondary" id="btn-cancelar-enfermedad">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Tipos de Enfermedad</h3></div>
+                    <div class="card-body">
+                        <div id="tabla-tipos" class="table-container"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Enfermedades Registradas</h3></div>
+                    <div class="card-body">
+                        <div id="tabla-enfermedades" class="table-container"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Síntomas (RF8, HU8) -->
+            <section id="section-sintomas" class="section">
+                <div class="section-actions">
+                    <button class="btn btn-primary" id="btn-nuevo-sintoma">+ Nuevo Síntoma</button>
+                </div>
+                <div id="form-sintoma" class="card form-card hidden">
+                    <div class="card-header"><h3 id="form-sintoma-title">Registrar Síntoma</h3></div>
+                    <div class="card-body">
+                        <form id="sintoma-form">
+                            <input type="hidden" id="sintoma-id">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Nombre del Síntoma *</label>
+                                    <input type="text" id="sin-nombre" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Tipo *</label>
+                                    <select id="sin-tipo" required>
+                                        <option value="">Seleccionar...</option>
+                                        <option value="si_no">Sí / No</option>
+                                        <option value="opciones">Opciones múltiples</option>
+                                        <option value="numerico">Valor numérico</option>
+                                    </select>
+                                </div>
+                                <div class="form-group full-width" id="opciones-container" style="display:none">
+                                    <label>Opciones (separadas por coma)</label>
+                                    <input type="text" id="sin-opciones" placeholder="Leve, Moderado, Severo">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Guardar</button>
+                                <button type="button" class="btn btn-secondary" id="btn-cancelar-sintoma">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Lista de Síntomas</h3></div>
+                    <div class="card-body">
+                        <div id="tabla-sintomas" class="table-container"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Diagnóstico Experto (RF11, RF12, HU11, HU12) -->
+            <section id="section-diagnostico" class="section">
+                <div class="card">
+                    <div class="card-header"><h3>🔬 Motor de Diagnóstico Experto</h3></div>
+                    <div class="card-body">
+                        <form id="diagnostico-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Seleccionar Paciente *</label>
+                                    <select id="diag-paciente" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Médico Responsable</label>
+                                    <select id="diag-medico"></select>
+                                </div>
+                            </div>
+                            <h4 class="subsection-title">Evaluación de Síntomas del Paciente</h4>
+                            <div id="diag-sintomas-form" class="diag-sintomas-grid"></div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary btn-lg">Procesar Diagnóstico</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div id="resultados-diagnostico" class="card hidden">
+                    <div class="card-header"><h3>📊 Resultados del Procesamiento (RF12)</h3></div>
+                    <div class="card-body">
+                        <div id="resultados-content"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Historial de Diagnósticos</h3></div>
+                    <div class="card-body">
+                        <div id="tabla-diagnosticos" class="table-container"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tratamientos (RF13, RF15, RF16, HU13, HU15, HU16) -->
+            <section id="section-tratamientos" class="section">
+                <div class="section-actions">
+                    <button class="btn btn-primary" id="btn-nuevo-tratamiento">+ Nuevo Tratamiento</button>
+                    <button class="btn btn-primary" id="btn-tratamiento-general">+ Tratamiento General</button>
+                </div>
+                <div id="form-tratamiento" class="card form-card hidden">
+                    <div class="card-header"><h3>Registrar Tratamiento por Enfermedad</h3></div>
+                    <div class="card-body">
+                        <form id="tratamiento-form">
+                            <input type="hidden" id="tratamiento-id">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Enfermedad *</label>
+                                    <select id="trat-enfermedad" required></select>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Descripción del Tratamiento</label>
+                                    <textarea id="trat-descripcion" rows="2"></textarea>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Medicinas (seleccione)</label>
+                                    <div id="trat-medicinas-check" class="checkbox-group"></div>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Guardar</button>
+                                <button type="button" class="btn btn-secondary" id="btn-cancelar-tratamiento">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div id="form-tratamiento-general" class="card form-card hidden">
+                    <div class="card-header"><h3>Tratamiento General por Edad y Peso (RF16)</h3></div>
+                    <div class="card-body">
+                        <form id="tratamiento-general-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Edad Mínima</label>
+                                    <input type="number" id="tg-edad-min" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Edad Máxima</label>
+                                    <input type="number" id="tg-edad-max" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Peso Mínimo (kg)</label>
+                                    <input type="number" id="tg-peso-min" min="0" step="0.1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Peso Máximo (kg)</label>
+                                    <input type="number" id="tg-peso-max" min="0" step="0.1" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Indicaciones</label>
+                                    <textarea id="tg-indicaciones" rows="3" required></textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Guardar</button>
+                                <button type="button" class="btn btn-secondary" id="btn-cancelar-tg">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Tratamientos por Enfermedad</h3></div>
+                    <div class="card-body">
+                        <div id="tabla-tratamientos" class="table-container"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Tratamientos Generales</h3></div>
+                    <div class="card-body">
+                        <div id="tabla-tratamientos-generales" class="table-container"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Recetas de Pacientes (RF13)</h3></div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label>Seleccionar Paciente</label>
+                            <select id="receta-paciente"></select>
+                        </div>
+                        <div id="recetas-paciente"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Medicinas (RF14, HU14) -->
+            <section id="section-medicinas" class="section">
+                <div class="section-actions">
+                    <button class="btn btn-primary" id="btn-nueva-medicina">+ Nueva Medicina</button>
+                </div>
+                <div id="form-medicina" class="card form-card hidden">
+                    <div class="card-header"><h3 id="form-medicina-title">Registrar Medicina</h3></div>
+                    <div class="card-body">
+                        <form id="medicina-form">
+                            <input type="hidden" id="medicina-id">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Nombre *</label>
+                                    <input type="text" id="med-nombre-med" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Dosis</label>
+                                    <input type="text" id="med-dosis" placeholder="Ej: 500mg">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>Descripción</label>
+                                    <textarea id="med-descripcion" rows="2"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Guardar</button>
+                                <button type="button" class="btn btn-secondary" id="btn-cancelar-medicina">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Lista de Medicinas</h3></div>
+                    <div class="card-body">
+                        <div id="tabla-medicinas" class="table-container"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Historia Clínica (RF17, RF18, HU17, HU18) -->
+            <section id="section-historia" class="section">
+                <div class="card">
+                    <div class="card-header"><h3>Historia Clínica del Paciente</h3></div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label>Seleccionar Paciente</label>
+                            <select id="historia-paciente"></select>
+                        </div>
+                        <div id="historia-content"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3>Registrar Síntomas del Paciente (RF17)</h3></div>
+                    <div class="card-body">
+                        <form id="sintomas-paciente-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Paciente</label>
+                                    <select id="sp-paciente" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Síntoma</label>
+                                    <select id="sp-sintoma" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Valor / Observación</label>
+                                    <input type="text" id="sp-valor" required>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Registrar Síntoma</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Perfil (RF22, HU1) -->
+            <section id="section-perfil" class="section">
+                <div class="card">
+                    <div class="card-header"><h3>Mi Perfil de Usuario</h3></div>
+                    <div class="card-body">
+                        <form id="perfil-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Usuario</label>
+                                    <input type="text" id="perfil-username" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Rol</label>
+                                    <input type="text" id="perfil-rol" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Nombre Completo</label>
+                                    <input type="text" id="perfil-nombre">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" id="perfil-email">
+                                </div>
+                                <div class="form-group">
+                                    <label>Nueva Contraseña</label>
+                                    <input type="password" id="perfil-password" placeholder="Dejar vacío para no cambiar">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Actualizar Perfil</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de confirmación -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <p id="modal-message"></p>
+            <div class="modal-actions">
+                <button id="modal-confirm" class="btn btn-danger">Eliminar</button>
+                <button id="modal-cancel" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de notificaciones -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

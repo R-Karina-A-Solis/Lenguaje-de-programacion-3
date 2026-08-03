@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriz de Decisión Inteligente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🧠 Matriz de Decisión Inteligente</h1>
+
+    <p class="intro">
+        Evalúa tus decisiones de forma racional y matemática.
+        Define criterios, asigna pesos y compara alternativas.
+    </p>
+
+    <div class="section">
+        <h2>Opciones</h2>
+
+        <div id="opciones">
+            <input type="text" placeholder="Ej: Ingeniería">
+            <input type="text" placeholder="Ej: Medicina">
+            <input type="text" placeholder="Ej: Administración">
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Criterios y Pesos (%)</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Criterio</th>
+                    <th>Peso</th>
+                </tr>
+            </thead>
+            <tbody id="criterios">
+                <tr>
+                    <td>Salario futuro</td>
+                    <td><input type="number" value="30"></td>
+                </tr>
+                <tr>
+                    <td>Vocación</td>
+                    <td><input type="number" value="40"></td>
+                </tr>
+                <tr>
+                    <td>Demanda laboral</td>
+                    <td><input type="number" value="20"></td>
+                </tr>
+                <tr>
+                    <td>Duración de estudios</td>
+                    <td><input type="number" value="10"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Calificaciones (1-10)</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Opción</th>
+                    <th>Salario</th>
+                    <th>Vocación</th>
+                    <th>Demanda</th>
+                    <th>Duración</th>
+                </tr>
+            </thead>
+
+            <tbody id="evaluaciones">
+
+                <tr>
+                    <td>Ingeniería</td>
+                    <td><input type="number" value="8"></td>
+                    <td><input type="number" value="9"></td>
+                    <td><input type="number" value="9"></td>
+                    <td><input type="number" value="7"></td>
+                </tr>
+
+                <tr>
+                    <td>Medicina</td>
+                    <td><input type="number" value="10"></td>
+                    <td><input type="number" value="8"></td>
+                    <td><input type="number" value="10"></td>
+                    <td><input type="number" value="4"></td>
+                </tr>
+
+                <tr>
+                    <td>Administración</td>
+                    <td><input type="number" value="7"></td>
+                    <td><input type="number" value="7"></td>
+                    <td><input type="number" value="8"></td>
+                    <td><input type="number" value="9"></td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <button onclick="calcular()">
+        Calcular Mejor Decisión
+    </button>
+
+    <div id="resultado"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

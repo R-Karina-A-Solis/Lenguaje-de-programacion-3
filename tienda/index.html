@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Facturación Tienda</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<div class="factura-card">
+    <h2>Facturación de Tienda</h2>
+
+    <label>Cliente:</label>
+    <input type="text" id="cliente" placeholder="Nombre del cliente">
+
+    <label>Producto:</label>
+    <input type="text" id="producto" placeholder="Nombre del producto">
+
+    <label>Precio (S/):</label>
+    <input type="number" id="precio">
+
+    <label>Cantidad:</label>
+    <input type="number" id="cantidad">
+
+    <label>Tipo de Cliente:</label>
+    <select id="tipoCliente">
+        <option value="normal">Normal</option>
+        <option value="vip">VIP</option>
+        <option value="premium">Premium</option>
+    </select>
+
+    <button onclick="calcularFactura()">Generar Factura</button>
+
+    <div id="resultado" class="resultado">
+        <p><strong>Cliente:</strong> <span id="rCliente"></span></p>
+        <p><strong>Producto:</strong> <span id="rProducto"></span></p>
+        <p><strong>Total:</strong> S/ <span id="rTotal"></span></p>
+        <p><strong>Descuento:</strong> S/ <span id="rDescuento"></span></p>
+        <p><strong>IGV (18%):</strong> S/ <span id="rIgv"></span></p>
+        <p><strong>Total a pagar:</strong> S/ <span id="rFinal"></span></p>
+        <p><strong>Tipo:</strong> <span id="rTipo"></span></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

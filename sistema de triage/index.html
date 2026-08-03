@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Triage Completo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🚑 Sistema de Triage Hospitalario</h1>
+
+    <label>Nombre del paciente:</label>2
+    <input type="text" id="nombre">
+
+    <label>Edad:</label>
+    <input type="number" id="edad">
+
+    <label>Sexo:</label>
+    <select id="sexo">
+        <option value="masculino">Masculino</option>
+        <option value="femenino">Femenino</option>
+    </select>
+
+    <hr>
+
+    <label>Frecuencia cardíaca (bpm):</label>
+    <input type="number" id="fc">
+
+    <label>Temperatura (°C):</label>
+    <input type="number" id="temp" step="0.1">
+
+    <label>Presión sistólica (mmHg):</label>
+    <input type="number" id="presion">
+
+    <label>Dificultad para respirar:</label>
+    <select id="respirar">
+        <option value="no">No</option>
+        <option value="si">Sí</option>
+    </select>
+
+    <label>Estado de conciencia:</label>
+    <select id="consciente">
+        <option value="si">Consciente</option>
+        <option value="no">Inconsciente</option>
+    </select>
+
+    <label>Dolor intenso:</label>
+    <select id="dolor">
+        <option value="no">No</option>
+        <option value="si">Sí</option>
+    </select>
+
+    <button onclick="evaluarTriage()">Evaluar paciente</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

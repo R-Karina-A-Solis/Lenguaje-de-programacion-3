@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inteligencia Lingüístico-Verbal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Inteligencia Lingüístico-Verbal</h1>
+            <p>Desarrolla tus habilidades de lectura, escritura y comunicación.</p>
+        </header>
+
+        <section class="card">
+            <h2>¿Qué es?</h2>
+            <p>
+                Es la capacidad para utilizar las palabras de manera efectiva,
+                tanto de forma oral como escrita. Permite expresarse, comprender,
+                argumentar y comunicar ideas con claridad.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Mini Evaluación</h2>
+
+            <div class="question">
+                <p>1. ¿Te gusta leer libros, cuentos o artículos?</p>
+                <select id="q1">
+                    <option value="0">Seleccionar</option>
+                    <option value="5">Siempre</option>
+                    <option value="3">A veces</option>
+                    <option value="1">Nunca</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <p>2. ¿Te resulta fácil expresar tus ideas?</p>
+                <select id="q2">
+                    <option value="0">Seleccionar</option>
+                    <option value="5">Siempre</option>
+                    <option value="3">A veces</option>
+                    <option value="1">Nunca</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <p>3. ¿Disfrutas escribir historias o textos?</p>
+                <select id="q3">
+                    <option value="0">Seleccionar</option>
+                    <option value="5">Siempre</option>
+                    <option value="3">A veces</option>
+                    <option value="1">Nunca</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <p>4. ¿Te gusta participar en debates o exposiciones?</p>
+                <select id="q4">
+                    <option value="0">Seleccionar</option>
+                    <option value="5">Siempre</option>
+                    <option value="3">A veces</option>
+                    <option value="1">Nunca</option>
+                </select>
+            </div>
+
+            <button onclick="evaluar()">Evaluar Inteligencia</button>
+
+            <div id="resultado"></div>
+        </section>
+
+        <section class="card">
+            <h2>Actividad de Desarrollo</h2>
+
+            <textarea id="texto"
+                placeholder="Escribe un pequeño párrafo sobre tu día..."></textarea>
+
+            <button onclick="analizarTexto()">Analizar Texto</button>
+
+            <div id="analisis"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

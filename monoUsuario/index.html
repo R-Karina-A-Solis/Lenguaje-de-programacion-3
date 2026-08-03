@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Congreso Nacional de Estadística</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📊 Congreso Nacional de Estadística</h1>
+
+<!-- FORMULARIO -->
+<div class="formulario">
+
+<input type="hidden" id="indice">
+
+<div class="grupo">
+<label>DNI</label>
+<input type="text" id="dni" maxlength="8">
+</div>
+
+<div class="grupo">
+<label>Nombres y Apellidos</label>
+<input type="text" id="nombre">
+</div>
+
+<div class="grupo">
+<label>Institución</label>
+<input type="text" id="institucion">
+</div>
+
+<div class="grupo">
+<label>Rol</label>
+<select id="rol">
+<option value="">Seleccione</option>
+<option>Ponente</option>
+<option>Investigador</option>
+<option>Estudiante</option>
+<option>Asistente</option>
+<option>Organizador</option>
+</select>
+</div>
+
+<button onclick="guardarRegistro()">Guardar Registro</button>
+
+</div>
+
+<!-- ACCIONES -->
+<div class="acciones-superiores">
+
+<input type="text" id="buscador" placeholder="Buscar DNI o nombre..." onkeyup="buscarRegistro()">
+
+<button onclick="imprimirLista()">Imprimir Lista</button>
+<button onclick="exportarCSV()">Exportar CSV</button>
+
+<div class="contador">
+Total: <span id="total">0</span>
+</div>
+
+</div>
+
+<!-- TABLA -->
+<div class="tabla-contenedor">
+
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>DNI</th>
+<th>Nombre</th>
+<th>Institución</th>
+<th>Rol</th>
+<th>Fecha</th>
+<th>Acciones</th>
+</tr>
+</thead>
+
+<tbody id="tablaDatos"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

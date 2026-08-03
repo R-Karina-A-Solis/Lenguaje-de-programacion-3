@@ -1,0 +1,262 @@
+body{
+
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #141e30,
+        #243b55
+    );
+
+    margin: 0;
+
+    padding: 30px;
+
+    text-align: center;
+
+    color: white;
+}
+
+/* TITULO */
+
+h1{
+
+    font-size: 45px;
+
+    margin-bottom: 25px;
+
+    color: #ffffff;
+
+    text-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+}
+
+h2{
+
+    margin-top: 40px;
+
+    color: #ffd54f;
+}
+
+h3{
+
+    color: #81c784;
+}
+
+/* INPUTS */
+
+input{
+
+    padding: 10px;
+
+    width: 100px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    text-align: center;
+
+    font-size: 15px;
+
+    outline: none;
+
+    background: #f5f5f5;
+}
+
+/* BOTONES */
+
+button{
+
+    margin-top: 20px;
+
+    margin-left: 10px;
+
+    padding: 12px 22px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        45deg,
+        #00c6ff,
+        #0072ff
+    );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover{
+
+    transform: scale(1.05);
+
+    background: linear-gradient(
+        45deg,
+        #43cea2,
+        #185a9d
+    );
+}
+
+/* TABLAS */
+
+table{
+
+    margin: auto;
+
+    margin-top: 20px;
+
+    border-collapse: collapse;
+
+    background: rgba(255,255,255,0.1);
+
+    backdrop-filter: blur(10px);
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+}
+
+th{
+
+    background: rgba(255,255,255,0.2);
+
+    color: #fff176;
+
+    padding: 15px;
+
+    font-size: 16px;
+}
+
+td{
+
+    padding: 12px;
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    color: white;
+}
+
+/* RESULTADOS */
+
+#resultado{
+
+    margin-top: 35px;
+
+    padding: 25px;
+
+    background: rgba(255,255,255,0.08);
+
+    border-radius: 20px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+
+    width: 90%;
+
+    margin-left: auto;
+
+    margin-right: auto;
+}
+
+/* PREDICCION */
+
+#prediccion{
+
+    margin-top: 25px;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    background: rgba(76,175,80,0.2);
+
+    color: #c8e6c9;
+
+    font-size: 22px;
+
+    font-weight: bold;
+}
+
+/* GRAFICO */
+
+#grafico{
+
+    margin-top: 40px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 20px;
+
+    width: 85%;
+
+    max-width: 900px;
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+    box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+}
+
+/* LINEAS */
+
+hr{
+
+    border: none;
+
+    height: 2px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #ffffff,
+        transparent
+    );
+
+    margin: 30px 0;
+}
+
+/* TEXTO */
+
+p{
+
+    font-size: 18px;
+
+    margin: 10px;
+}
+
+/* EFECTO RESPONSIVE */
+
+@media(max-width: 768px){
+
+    table{
+
+        width: 100%;
+    }
+
+    input{
+
+        width: 70px;
+    }
+
+    h1{
+
+        font-size: 32px;
+    }
+
+    button{
+
+        width: 90%;
+    }
+}

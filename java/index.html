@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operaciones con a, b y c</title>
+    <link rel="stylesheet" href="CSS/estilos.css">
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>Operaciones con a, b y c</h1>
+
+        <form>
+            <label for="a">Ingrese el valor de a:</label>
+            <input type="number" id="a" placeholder="Ejemplo: 5">
+
+            <label for="b">Ingrese el valor de b:</label>
+            <input type="number" id="b" placeholder="Ejemplo: 10">
+
+            <label for="c">Ingrese el valor de c:</label>
+            <input type="number" id="c" placeholder="Ejemplo: 15">
+
+            <div class="botones">
+                <button type="button" onclick="sumar('abc')">a + b + c</button>
+                <button type="button" onclick="sumar('ab')">a + b</button>
+                <button type="button" onclick="sumar('ac')">a + c</button>
+                <button type="button" onclick="sumar('bc')">b + c</button>
+            </div>
+        </form>
+
+        <div class="resultado">
+            <p id="respuesta">Resultado: </p>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

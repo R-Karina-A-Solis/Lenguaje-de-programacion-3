@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autorregulación Emocional</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="contenedor">
+
+    <div class="encabezado">
+        <h1>🧠 Inteligencia Emocional</h1>
+        <h2>Autorregulación (Autocontrol)</h2>
+        <p>Evalúa qué tan bien gestionas tus emociones y reacciones.</p>
+    </div>
+
+    <form id="formulario">
+
+        <div class="pregunta">
+            <label>😤 Cuando estoy molesto(a), puedo controlar mis reacciones.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🧘 Mantengo la calma en situaciones de presión.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>💭 Pienso antes de actuar impulsivamente.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>😌 Soy capaz de tranquilizarme cuando estoy estresado(a).</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🗣️ Evito decir cosas de las que luego me arrepienta.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>⚖️ Manejo adecuadamente mis emociones negativas.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🔄 Me adapto a cambios inesperados sin perder el control.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🤝 Resuelvo conflictos de manera respetuosa.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🎯 Mantengo el enfoque aunque existan distracciones emocionales.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🌱 Aprendo de mis errores sin reaccionar exageradamente.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <button type="submit">📊 Evaluar Autorregulación</button>
+
+    </form>
+
+    <div id="resultado"></div>
+
+    <div class="estadisticas">
+        <h2>📈 Estadísticas</h2>
+
+        <div class="cards">
+            <div class="card">
+                <span id="totalEval">0</span>
+                <p>Evaluaciones</p>
+            </div>
+
+            <div class="card">
+                <span id="promedio">0</span>
+                <p>Promedio</p>
+            </div>
+
+            <div class="card">
+                <span id="ultimo">-</span>
+                <p>Último Nivel</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="timeline-box">
+        <h2>🕒 Línea de Tiempo</h2>
+        <div id="timeline"></div>
+    </div>
+
+    <button class="limpiar" onclick="limpiarHistorial()">
+        🗑 Limpiar Historial
+    </button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

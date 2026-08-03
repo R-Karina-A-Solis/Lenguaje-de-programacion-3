@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DATAFEST · Sistema de Inscripción · UNA Puno</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ======================================================
+       ENCABEZADO INSTITUCIONAL
+       Se oculta al imprimir la lista (usa su propio encabezado)
+  ======================================================= -->
+  <header class="app-header no-print">
+    <div class="header-top">
+      <div class="header-brand">
+        <div class="mini-emblem" aria-hidden="true">
+          <span>UNA</span>
+        </div>
+        <div class="header-text">
+          <p class="eyebrow">Universidad Nacional del Altiplano Puno</p>
+          <p class="faculty">Facultad de Ingeniería Estadística e Informática</p>
+        </div>
+      </div>
+      <div class="header-event">
+        <h1>DATA<span>FEST</span></h1>
+        <p class="header-sub">Sistema de inscripción de equipos</p>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="Secciones del sistema">
+      <button type="button" class="tab-btn active" data-tab="registro">
+        <span class="tab-icon">＋</span> Inscripción
+      </button>
+      <button type="button" class="tab-btn" data-tab="participantes">
+        <span class="tab-icon">☰</span> Participantes
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ======================================================
+         SECCIÓN 1 — REGISTRO / EDICIÓN DE PARTICIPANTES
+    ======================================================= -->
+    <section id="panel-registro" class="tab-panel active">
+      <div class="panel-grid">
+
+        <form id="form-inscripcion" class="card form-card" novalidate>
+          <div class="form-card-head">
+            <h2 id="form-title">Registrar participante</h2>
+            <p class="form-card-sub">Completa los datos del integrante del equipo. Los campos con <span class="req">*</span> son obligatorios.</p>
+          </div>
+
+          <!-- Campos ocultos para saber si estamos creando o editando -->
+          <input type="hidden" id="form-mode" value="crear">
+          <input type="hidden" id="form-original-matricula" value="">
+
+          <div class="field">
+            <label for="matricula">Código de matrícula <span class="req">*</span></label>
+            <input type="text" id="matricula" maxlength="6" inputmode="numeric" autocomplete="off" placeholder="Ej. 202345">
+            <span class="hint">Debe tener exactamente 6 dígitos numéricos y ser único.</span>
+            <span class="error-msg" id="error-matricula"></span>
+          </div>
+
+          <div class="field">
+            <label for="nombre">Apellidos y nombres <span class="req">*</span></label>
+            <input type="text" id="nombre" autocomplete="off" placeholder="Ej. Pérez Quispe, Juan Carlos">
+            <span class="error-msg" id="error-nombre"></span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="semestre">Semestre académico <span class="req">*</span></label>
+              <select id="semestre">
+                <option value="">Seleccione...</option>
+                <option value="I">I</option>
+                <option value="II">II</option>
+                <option value="III">III</option>
+                <option value="IV">IV</option>
+                <option value="V">V</option>
+                <option value="VI">VI</option>
+                <option value="VII">VII</option>
+                <option value="VIII">VIII</option>
+                <option value="IX">IX</option>
+                <option value="X">X</option>
+              </select>
+              <span class="error-msg" id="error-semestre"></span>
+            </div>
+
+            <div class="field">
+              <label for="grupo">Nombre del grupo <span class="req">*</span></label>
+              <input type="text" id="grupo" autocomplete="off" placeholder="Ej. Data Titans">
+              <span class="error-msg" id="error-grupo"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="problema">Título del problema o desafío <span class="req">*</span></label>
+            <textarea id="problema" rows="3" placeholder="Ej. Predicción de abandono estudiantil mediante Machine Learning"></textarea>
+            <span class="error-msg" id="error-problema"></span>
+          </div>
+
+          <div class="field">
+            <label for="fecha">Fecha de inscripción</label>
+            <input type="text" id="fecha" disabled>
+            <span class="hint">Se genera automáticamente al registrar y no puede editarse.</span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btn-submit">Registrar participante</button>
+            <button type="button" class="btn btn-ghost" id="btn-cancel-edit" hidden>Cancelar edición</button>
+          </div>
+
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="card help-card">
+          <h3>Acerca de DATAFEST</h3>
+          <p>DATAFEST es la competencia académica de análisis de datos de la Universidad Nacional del Altiplano Puno. Equipos de estudiantes aplican estadística, programación, visualización de datos y ciencia de datos para resolver problemas reales a partir de conjuntos de datos complejos.</p>
+          <ul class="help-list">
+            <li>Cada estudiante se inscribe con su código de matrícula único.</li>
+            <li>El grupo participa con un problema o desafío definido.</li>
+            <li>Al finalizar, cada inscrito recibe un certificado oficial descargable.</li>
+          </ul>
+          <div class="help-divider"></div>
+          <p class="help-note">Toda la información se guarda únicamente en este navegador mediante <code>localStorage</code>. No se envía a ningún servidor.</p>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ======================================================
+         SECCIÓN 2 — PARTICIPANTES, ESTADÍSTICAS, BÚSQUEDA Y LISTADO
+    ======================================================= -->
+    <section id="panel-participantes" class="tab-panel">
+
+      <div class="stats-grid no-print">
+        <div class="stat-card">
+          <span class="stat-value" id="stat-total">0</span>
+          <span class="stat-label">Total de inscritos</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-grupos">0</span>
+          <span class="stat-label">Grupos registrados</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-semestres">0</span>
+          <span class="stat-label">Semestres representados</span>
+        </div>
+      </div>
+
+      <div class="table-toolbar no-print">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="text" id="search-input" placeholder="Buscar por matrícula, apellidos y nombres o grupo...">
+        </div>
+        <button type="button" class="btn btn-outline" id="btn-print-list">🖨 Imprimir lista de inscritos</button>
+      </div>
+
+      <!-- Encabezado exclusivo para impresión de la lista -->
+      <div class="print-only print-header">
+        <p class="print-line strong">UNIVERSIDAD NACIONAL DEL ALTIPLANO PUNO</p>
+        <p class="print-line">FACULTAD DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA</p>
+        <p class="print-line strong">DATAFEST</p>
+        <p class="print-line">LISTA OFICIAL DE PARTICIPANTES</p>
+        <p class="print-date" id="print-date"></p>
+      </div>
+
+      <div class="card table-wrapper">
+        <table id="tabla-participantes">
+          <thead>
+            <tr>
+              <th>Matrícula</th>
+              <th>Apellidos y nombres</th>
+              <th>Semestre</th>
+              <th>Problema / Desafío</th>
+              <th>Grupo</th>
+              <th>Fecha de inscripción</th>
+              <th class="no-print">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-body">
+            <!-- Las filas se generan dinámicamente desde script.js -->
+          </tbody>
+        </table>
+        <p class="empty-state" id="empty-state" hidden>Aún no hay participantes registrados. Usa la pestaña «Inscripción» para añadir el primero.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer no-print">
+    <p>DATAFEST · Universidad Nacional del Altiplano Puno · Facultad de Ingeniería Estadística e Informática</p>
+  </footer>
+
+  <!-- Contenedor de notificaciones flotantes -->
+  <div id="toast-container" class="toast-container no-print" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

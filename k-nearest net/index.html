@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>K-NN Interactivo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="contenedor">
+
+    <h1>K-NN Interactivo (clic en el mapa)</h1>
+
+    <canvas id="canvas" width="500" height="500"></canvas>
+
+    <p>
+        👉 1 clic: poner tu ubicación (punto base)<br>
+        👉 2 clic en adelante: agregar puntos
+    </p>
+
+    <label>K:</label>
+    <input type="number" id="k" value="3" min="1">
+
+    <button onclick="reset()">Reiniciar</button>
+
+    <div id="salida"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

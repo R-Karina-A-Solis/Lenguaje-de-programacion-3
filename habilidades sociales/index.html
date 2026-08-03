@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inteligencia Emocional - Habilidades Sociales</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="contenedor">
+
+    <div class="encabezado">
+        <h1>🤝 Inteligencia Emocional</h1>
+        <h2>Habilidades Sociales</h2>
+        <p>Evalúa tu capacidad para relacionarte, comunicarte y colaborar con otras personas.</p>
+    </div>
+
+    <form id="formulario">
+
+        <div class="pregunta">
+            <label>🗣️ Me comunico claramente con otras personas.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>👂 Escucho con atención cuando alguien me habla.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🤝 Trabajo bien en equipo.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>😊 Me resulta fácil iniciar conversaciones.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>💬 Expreso mis opiniones con respeto.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🧩 Resuelvo conflictos de manera pacífica.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🙌 Coopero cuando otras personas necesitan ayuda.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🌍 Me adapto a diferentes grupos de personas.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🎯 Mantengo relaciones positivas con mis compañeros o amigos.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>🤗 Hago sentir cómodas a las personas cuando interactúan conmigo.</label>
+            <select required>
+                <option value="">Seleccionar</option>
+                <option value="1">😟 Nunca</option>
+                <option value="2">😕 Rara vez</option>
+                <option value="3">😐 A veces</option>
+                <option value="4">🙂 Frecuentemente</option>
+                <option value="5">🌟 Siempre</option>
+            </select>
+        </div>
+
+        <div class="pregunta">
+            <label>
+                ✍️ Describe una situación reciente donde tuviste que comunicarte, colaborar o resolver un problema con otra persona.
+            </label>
+
+            <textarea
+                id="respuestaAbierta"
+                rows="5"
+                placeholder="Describe qué ocurrió, cómo actuaste y cuál fue el resultado..."
+                required></textarea>
+        </div>
+
+        <button type="submit">
+            📊 Evaluar Habilidades Sociales
+        </button>
+
+    </form>
+
+    <div id="resultado"></div>
+
+    <div class="estadisticas">
+        <h2>📈 Estadísticas</h2>
+
+        <div class="cards">
+            <div class="card">
+                <span id="totalEval">0</span>
+                <p>Evaluaciones</p>
+            </div>
+
+            <div class="card">
+                <span id="promedio">0</span>
+                <p>Promedio</p>
+            </div>
+
+            <div class="card">
+                <span id="ultimo">-</span>
+                <p>Último Nivel</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="timeline-box">
+        <h2>🕒 Línea de Tiempo</h2>
+        <div id="timeline"></div>
+    </div>
+
+    <button class="limpiar" onclick="limpiarHistorial()">
+        🗑 Limpiar Historial
+    </button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriz Transpuesta</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <h1>Matriz y Transpuesta</h1>
+
+        <label>Filas:</label>
+        <input type="number" id="filas" min="1">
+
+        <label>Columnas:</label>
+        <input type="number" id="columnas" min="1">
+
+        <button onclick="crearMatriz()">Crear Matriz</button>
+
+        <div id="matrizInputs"></div>
+
+        <button onclick="mostrarMatrices()">Mostrar Matrices</button>
+
+        <h2>Matriz Original</h2>
+        <div id="resultado"></div>
+
+        <h2>Matriz Transpuesta</h2>
+        <div id="transpuesta"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #e9ecef;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: #ffffff;
+    padding: 2.5rem;
+    border: 2px solid #212529;
+    border-radius: 0px; /* Bordes rectos */
+    text-align: center;
+    width: 320px;
+    box-shadow: 8px 8px 0px #adb5bd;
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #333;
+    border-radius: 0px; /* Bordes rectos */
+    font-size: 1rem;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #212529;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 0px; /* Bordes rectos */
+    font-weight: bold;
+}
+
+.resultado { margin-top: 20px; line-height: 1.6; }

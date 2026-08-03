@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Asistente de Decisiones</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="contenedor">
+
+    <h1>Asistente de Decisiones Inteligente</h1>
+
+    <label>Selecciona una decisión:</label>
+    <select id="tipo">
+        <option value="carro">Comprar un carro</option>
+        <option value="mudanza">¿Debería mudarme?</option>
+        <option value="carrera">¿Qué carrera elegir?</option>
+    </select>
+
+    <button onclick="cargarPreguntas()">Continuar</button>
+
+    <div id="preguntas"></div>
+
+    <button onclick="calcular()" id="btnCalcular" style="display:none;">
+        Evaluar decisión
+    </button>
+
+    <h2 id="resultado"></h2>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
